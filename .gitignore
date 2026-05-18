@@ -1,0 +1,57 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+bin/
+obj/
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# WPF generated
+*.g.cs
+*.g.i.cs
+*.baml
+
+# Publish
+publish/
+
+# Test Results
+TestResults/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# SQLite / local db
+*.db
+*.sqlite
+
+# Environment
+.env
+
+# Temporary
+tmp/
+temp/
+
+# Launch settings
+launchSettings.json
