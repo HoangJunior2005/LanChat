@@ -1,0 +1,286 @@
+<Window x:Class="Networking.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Networking.ViewModels"
+        xmlns:local="clr-namespace:Networking"
+        mc:Ignorable="d"
+        Title="LAN Chat (67)" Height="640" Width="980"
+        Background="#F4F6F8" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <local:InverseBooleanToVisibilityConverter x:Key="InvBoolToVis" />
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="12" BorderBrush="#E0E4EA" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="100" />
+                    <ColumnDefinition Width="*" MinWidth="160" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Tên hiển thị"
+               FontSize="11"
+               Foreground="#5C6370" />
+
+                    <Border CornerRadius="8"
+            BorderBrush="#D0D5DD"
+            BorderThickness="1"
+            Margin="0,4,0,0">
+
+                        <TextBox x:Name="UsernameBox"
+                 Height="30"
+                 MaxLength="64"
+                 BorderThickness="0"
+                 Padding="8,0"
+                 Background="Transparent" 
+                 />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="Ảnh đại diện" FontSize="11" Foreground="#5C6370" />
+                    <Border CornerRadius="8"
+                            BorderBrush="#D0D5DD"
+                            BorderThickness="1"
+                            ClipToBounds="True"
+                            HorizontalAlignment="Left"
+                            Margin="0,4,0,0"
+                            Background="White">
+                        <Button x:Name="PickAvatarBtn"
+                                Height="72"
+                                Width="72"
+                                Click="PickAvatar_Click"
+                                ToolTip="Chọn ảnh đại diện"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="4">
+                            <Border CornerRadius="6"
+                                    ClipToBounds="True"
+                                    Width="64"
+                                    Height="64"
+                                    Background="#EEF1F6">
+                                <Image x:Name="AvatarPreview"
+                                       Stretch="UniformToFill"
+                                       Width="64"
+                                       Height="64" />
+                            </Border>
+                        </Button>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="16,0,0,0">
+                    <TextBlock Text="IP máy chủ"
+               FontSize="11"
+               Foreground="#5C6370" />
+
+                    <Border CornerRadius="8"
+            BorderBrush="#D0D5DD"
+            BorderThickness="1"
+            Margin="0,4,0,0">
+
+                        <TextBox x:Name="ServerIpBox"
+                 Height="30"
+                 Text=""
+                
+                 BorderThickness="0"
+                 Background="Transparent"
+                 Padding="8,0" />
+                    </Border>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="3"
+            VerticalAlignment="Bottom"
+            Margin="16,0,0,6">
+
+                    <Button x:Name="ConnectBtn"
+            Content="Kết nối"
+            Width="120"
+            Height="36"
+            Click="ConnectBtn_Click"
+            Background="Green"
+            Foreground="White"
+            BorderBrush="#2563EB">
+
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}"
+                        CornerRadius="10">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="220" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="10" BorderBrush="#E0E4EA" BorderThickness="1">
+                <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" Padding="8">
+                    <ItemsControl x:Name="ChatList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ChatLineVm}">
+                                <TextBlock Text="{Binding Text}" Margin="0,8" Foreground="#6B7280" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <Border Grid.Column="1" Margin="12,0,0,0" Background="White" CornerRadius="10" BorderBrush="#E0E4EA" BorderThickness="1" Padding="10">
+                <DockPanel LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Top" Text="Đang online" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ListBox x:Name="OnlineList" BorderThickness="0" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:OnlineUserVm}">
+                                <StackPanel Orientation="Horizontal" Margin="0,6">
+                                    <Grid Width="36" Height="36">
+                                        <Ellipse Fill="#F8FAFC" Stroke="#D0D5DD" StrokeThickness="1" />
+                                        <Border CornerRadius="18" ClipToBounds="True"
+                                                Visibility="{Binding HasAvatar, Converter={StaticResource BoolToVis}}">
+                                            <Image Source="{Binding Avatar}"
+                                                   Width="36"
+                                                   Height="36"
+                                                   Stretch="UniformToFill">
+                                                <Image.Clip>
+                                                    <EllipseGeometry Center="18,18" RadiusX="18" RadiusY="18" />
+                                                </Image.Clip>
+                                            </Image>
+                                        </Border>
+                                        <TextBlock Text="{Binding InitialLetter}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#64748B"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Visibility="{Binding HasAvatar, Converter={StaticResource InvBoolToVis}}" />
+                                    </Grid>
+                                    <TextBlock Text="{Binding Username}" VerticalAlignment="Center" Margin="8,0,0,0"
+                                               TextTrimming="CharacterEllipsis" MaxWidth="140" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Composer -->
+        <Border Grid.Row="2" Margin="0,12,0,0" Background="White" CornerRadius="10" Padding="10" BorderBrush="#E0E4EA" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="EmoteBtn" Grid.Column="0" Content="😊" Width="40" Height="40" Click="EmoteBtn_Click" ToolTip="Chèn emoji"
+                        Background="White" Foreground="#111827">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="#D0D5DD" BorderThickness="1" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#F3F4F6" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#E5E7EB" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <Button x:Name="AttachImageBtn" Grid.Column="1" Content="📎" Width="40" Height="40" Margin="8,0,0,0"
+                        Click="AttachImage_Click" ToolTip="Gửi ảnh" Background="White" Foreground="#111827">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd2" Background="{TemplateBinding Background}" BorderBrush="#D0D5DD" BorderThickness="1" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd2" Property="Background" Value="#F3F4F6" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd2" Property="Background" Value="#E5E7EB" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <Border Grid.Column="2" CornerRadius="8" BorderBrush="#D0D5DD" BorderThickness="1" Margin="10,0,10,0" Background="White">
+                    <TextBox x:Name="ChatInputBox"
+                             Height="40"
+                             VerticalContentAlignment="Center"
+                             KeyDown="ChatInputBox_KeyDown"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             Padding="8,0" />
+                </Border>
+                <Button x:Name="SendBtn" Grid.Column="3" Content="Gửi" Width="96" Height="40" Click="SendBtn_Click"
+                        Background="#16A34A" Foreground="White" BorderThickness="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="sbd" Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="sbd" Property="Background" Value="#15803D" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="sbd" Property="Background" Value="#166534" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="sbd" Property="Opacity" Value="0.5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Popup x:Name="EmotePopup" PlacementTarget="{Binding ElementName=EmoteBtn}" Placement="Top" StaysOpen="False" AllowsTransparency="True">
+            <Border Background="White" CornerRadius="8" Padding="8" BorderBrush="#D5DAE3" BorderThickness="1">
+                <WrapPanel Width="220">
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="😀" Content="😀" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="😂" Content="😂" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="😍" Content="😍" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="😎" Content="😎" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="😢" Content="😢" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="👍" Content="👍" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="👏" Content="👏" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="🔥" Content="🔥" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="❤️" Content="❤️" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="🎉" Content="🎉" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="✅" Content="✅" FontSize="16" />
+                    <Button Width="36" Height="36" Margin="2" Click="InsertEmoji_Click" Tag="❌" Content="❌" FontSize="16" />
+                </WrapPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</Window>

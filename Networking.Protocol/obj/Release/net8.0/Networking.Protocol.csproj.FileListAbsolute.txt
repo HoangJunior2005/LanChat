@@ -1,0 +1,11 @@
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\bin\Release\net8.0\Networking.Protocol.deps.json
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\bin\Release\net8.0\Networking.Protocol.dll
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\bin\Release\net8.0\Networking.Protocol.pdb
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.AssemblyInfoInputs.cache
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.AssemblyInfo.cs
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.csproj.CoreCompileInputs.cache
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.dll
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\refint\Networking.Protocol.dll
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\Networking.Protocol.pdb
+c:\Users\Administrator\Desktop\Networking\Networking.Protocol\obj\Release\net8.0\ref\Networking.Protocol.dll
